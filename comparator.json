@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow516181.IsConstructibleFaces.toHochster",
+    "Mathoverflow516181.IsConstructible.toHochster",
+    "Mathoverflow516181.IsShellableFaces.toHochster",
+    "Mathoverflow516181.IsShellable.toHochster",
+    "Mathoverflow516181.three_edge_cycle_gauge_cyclic_of_hochsterConstructible",
+    "Mathoverflow516181.single_edge_gauge_cyclic_of_typeIIGluing",
+    "Mathoverflow516181.constructible_of_simplicialBall_dim_one",
+    "Mathoverflow516181.constructible_of_lc_two_ball_no_interior_vertices",
+    "Mathoverflow516181.parentBall16_counterexampleBall15_typeIIGluing",
+    "Mathoverflow516181.counterexampleBall15_isSimplicialBall",
+    "Mathoverflow516181.parentBall16_fVector",
+    "Mathoverflow516181.counterexampleBall15_fVector",
+    "Mathoverflow516181.parentBall16_hasNoInteriorVertices",
+    "Mathoverflow516181.counterexampleBall15_hasNoInteriorVertices",
+    "Mathoverflow516181.parentBall16_shellable",
+    "Mathoverflow516181.parentBall16_constructible",
+    "Mathoverflow516181.parentBall16_hochsterConstructible",
+    "Mathoverflow516181.parentBall16_isSimplicialBall",
+    "Mathoverflow516181.parentBall16_isCombinatorialThreeBall",
+    "Mathoverflow516181.counterexampleBall15_isCombinatorialThreeBall",
+    "Mathoverflow516181.counterexampleBall15_collapses_all_boundaryFacets",
+    "Mathoverflow516181.counterexampleBall15_fox_obstruction",
+    "Mathoverflow516181.counterexampleBall15_not_hochsterConstructible",
+    "Mathoverflow516181.counterexampleBall15_not_constructible",
+    "Mathoverflow516181.counterexampleBall15_not_shellable",
+    "Mathoverflow516181.counterexampleBall15_every_single_edge_gauge_cyclic",
+    "Mathoverflow516181.hachimori_lemma2_counterexample",
+    "Mathoverflow516181.mathoverflow_516181_false",
+    "Mathoverflow516181.exists_nonconstructible_lc_three_ball_of_ge_fifteen",
+    "Mathoverflow516181.exists_nonconstructible_lc_ball_of_dim_ge_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

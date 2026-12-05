@@ -1,0 +1,261 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Constructible Locally Constructible Simplicial 3-Balls Without Interior Vertices"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution of MathOverflow Question
+    516181 ("Are locally constructible 3-balls without interior vertices
+    constructible?", posed by Sergiu Alexandru Bisceanu on October 19, 2026),
+    accompanied by an AMS LaTeX paper in paper/mathoverflow_516181.tex. We
+    construct an explicit shellable (hence constructible) 16-vertex,
+    48-tetrahedron simplicial 3-ball parentBall16 with f-vector
+    (16, 77, 110, 48), boundary f-vector (16, 42, 28), and no interior vertices
+    whose single type-(ii) boundary-triangle gluing {2, 3, 4} ~ {3, 4, 15} along
+    {3, 4} (15 |-> 2) yields a 15-vertex, 48-tetrahedron topological and
+    combinatorial simplicial 3-ball counterexampleBall15 with f-vector
+    (15, 75, 109, 48), boundary f-vector (15, 39, 26), and no interior vertices
+    that collapses simplicially to its boundary minus sigma for every one of its
+    26 boundary triangles sigma, yet carries a knotted 3-edge cycle {0, 1, 2}
+    with a boundary-trivial non-gauge-cyclic flat S_3-connection (Fox
+    3-coloring). Together with a purely combinatorial non-abelian holonomy
+    theorem for arbitrary groups on Hochster-constructible combinatorial
+    3-balls, this proves counterexampleBall15 is neither Hochster-constructible,
+    nor constructible, nor shellable, refutes Lemma 2 of Hachimori (1999) (cf.
+    Benedetti and Ziegler 2011, Remark 3.22), establishes single-edge
+    gauge-cyclicity under type-(ii) gluings, extends the 3-ball construction to
+    every n >= 15, and proves the complete dimension dichotomy (positive for
+    d in {1, 2}, negative for every d >= 3).
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GT", "math.CO", "math.MG"]
+  msc2020: ["57Q15", "05E45", "52B22", "57K10"]
+
+sources:
+  - title: "Non-Constructible Locally Constructible Simplicial 3-Balls Without Interior Vertices"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_516181.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow Question 516181 (Sergiu Alexandru Bisceanu, October 19, 2026) and explicit one-step shellable-parent refutation of Hachimori (1999, Lemma 2; cf. Benedetti and Ziegler 2011, Remark 3.22), constructing the 16-vertex shellable parent ball parentBall16 and 15-vertex non-constructible locally constructible 3-ball counterexampleBall15, proving the arbitrary-group 3-edge-cycle holonomy obstruction and type-(ii) single-edge cyclicity theorem, and establishing the n >= 15 infinite family and complete d >= 1 dimension dichotomy; formalized in Mathoverflow516181.lean with AMS paper paper/mathoverflow_516181.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Are locally constructible 3-balls without interior vertices constructible?"
+    authors:
+      - "Sergiu Alexandru Bisceanu"
+    type: "website"
+    location: "https://mathoverflow.net/questions/516181"
+    relationship: "background"
+    note: "Source MathOverflow Question 516181 (asked by Sergiu Alexandru Bisceanu on October 19, 2026, with comments by Daniel Asimov and Sergiu Alexandru Bisceanu on October 19, 2026), asking whether every finite simplicial 3-ball without interior vertices that collapses via a finite sequence of elementary simplicial collapses to its boundary minus a single boundary 2-simplex (retaining its proper faces) is necessarily constructible."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained formalization in Mathoverflow516181.lean (7,805
+    lines, 1 public Mathlib import, 33 public definitions, structures, and
+    inductive predicates, 30 exported theorems, and 426 private helper
+    declarations) resolving MathOverflow Question 516181 in the negative,
+    refuting Lemma 2 of Hachimori (1999), and proving all results of Theorems
+    1.1 through 1.4 in paper/mathoverflow_516181.tex without sorry,
+    native_decide, heartbeat overrides, or custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, finite simplicial search, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 150 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow Question 516181 (Sergiu Alexandru Bisceanu, October 19, 2026); formalized directly over finite abstract simplicial complexes, Euclidean geometric realization homeomorphisms to closed unit balls, elementary simplicial collapses, constructibility, Hochster constructibility, shellability, and arbitrary-group flat connections without sorry, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered the 16-vertex shellable parent 3-ball and 15-vertex type-(ii) counterexample with Fox 3-coloring obstruction, developed the non-abelian combinatorial holonomy and half-octahedron homeomorphism proofs, wrote Mathoverflow516181.lean, and prepared paper/mathoverflow_516181.tex."
+
+fidelity:
+  divergences: >-
+    None. Finite abstract simplicial complexes are nonempty downward-closed
+    families of nonempty finite subsets; IsSimplicialBall d K requires purity of
+    dimension d together with a genuine homeomorphism from the standard
+    barycentric geometric realization in R^V onto the closed unit Euclidean ball
+    in R^d; boundaryFacets, boundary, HasNoInteriorVertices, ElemCollapse,
+    CollapsesTo, IsConstructible, IsHochsterConstructible, and IsShellable match
+    the standard definitions of Hochster (1972) and Benedetti and Ziegler (2011,
+    Section 1.1.3); and counterexampleBall15 satisfies both
+    IsSimplicialBall 3 and IsCombinatorialThreeBall, collapses to boundary minus
+    sigma for all 26 boundary triangles sigma (retaining all proper faces of
+    sigma), has all 15 vertices on its boundary, and fails IsShellable 3,
+    IsConstructible 3, and IsHochsterConstructible 3.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator across all 30 exported theorems (zero sorry, zero native_decide, zero set_option or heartbeat overrides, standard axioms propext, Classical.choice, Quot.sound only), with independent checks against the live MathOverflow 516181 entry and all 48 shelling steps, type-(ii) gluing and f-vectors, 26 all-facet 84-step collapses, S_3 Fox cocycle holonomies, rational Tutte embedding coordinates, bibliography entries, and companion AMS paper."
+
+alignment:
+  namespace: "Mathoverflow516181"
+  statements:
+    - source: "Section 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.IsConstructibleFaces.toHochster"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Every constructible d-dimensional face system is Hochster-constructible of dimension d (line 154)."
+    - source: "Section 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.IsConstructible.toHochster"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Every constructible d-dimensional simplicial complex is Hochster-constructible of dimension d (line 161)."
+    - source: "Section 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.IsShellableFaces.toHochster"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Every shellable d-dimensional face system is Hochster-constructible of dimension d (line 166)."
+    - source: "Section 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.IsShellable.toHochster"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Every shellable d-dimensional simplicial complex is Hochster-constructible of dimension d (line 176)."
+    - source: "Theorem 1.2 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.three_edge_cycle_gauge_cyclic_of_hochsterConstructible"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For any group G and any Hochster-constructible combinatorial 3-ball B, every flat G-connection outside a 3-edge cycle T(u, v, w) that is gauge-trivial on the punctured boundary is globally gauge-cyclic (line 2956)."
+    - source: "Theorem 1.3 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.single_edge_gauge_cyclic_of_typeIIGluing"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For any group G and any type-(ii) boundary gluing K of a Hochster-constructible combinatorial 3-ball K', every flat G-connection on K punctured at any single edge {x, y} is gauge-cyclic (line 2967)."
+    - source: "Theorem 1.4(3) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.constructible_of_simplicialBall_dim_one"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Positive theorem in dimension 1: every finite simplicial 1-ball is both shellable and constructible (line 5252)."
+    - source: "Theorem 1.4(3) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.constructible_of_lc_two_ball_no_interior_vertices"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Positive theorem in dimension 2: every finite combinatorial 2-ball without interior vertices collapsing to its boundary minus a boundary edge is both shellable and constructible (line 5734)."
+    - source: "Theorem 1.1(3) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_counterexampleBall15_typeIIGluing"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Verification that counterexampleBall15 is obtained from parentBall16 by the single type-(ii) gluing identifying boundary triangles {2, 3, 4} and {3, 4, 15} along {3, 4} via typeIIQuot (line 6702)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_isSimplicialBall"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The 15-vertex, 48-tetrahedron complex counterexampleBall15 is pure 3-dimensional with geometric realization homeomorphic to the closed unit 3-ball (line 6950)."
+    - source: "Theorem 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_fVector"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Exact f-vector (16, 77, 110, 48) and boundary f-vector (16, 42, 28) of parentBall16 (line 6976)."
+    - source: "Theorem 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_fVector"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Exact f-vector (15, 75, 109, 48) and boundary f-vector (15, 39, 26) of counterexampleBall15 (line 6993)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_hasNoInteriorVertices"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "All 16 vertices of parentBall16 lie on its boundary (line 7009)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_hasNoInteriorVertices"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "All 15 vertices of counterexampleBall15 lie on its boundary (line 7013)."
+    - source: "Theorem 1.1(2) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_shellable"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The 16-vertex, 48-tetrahedron parent complex parentBall16 is shellable (line 7018)."
+    - source: "Theorem 1.1(2) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_constructible"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The parent complex parentBall16 is constructible (line 7021)."
+    - source: "Theorem 1.1(2) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_hochsterConstructible"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The parent complex parentBall16 is Hochster-constructible (line 7024)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_isSimplicialBall"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The parent complex parentBall16 is pure 3-dimensional with geometric realization homeomorphic to the closed unit 3-ball (line 7028)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.parentBall16_isCombinatorialThreeBall"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The parent complex parentBall16 satisfies IsCombinatorialThreeBall (line 7180)."
+    - source: "Theorem 1.1(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_isCombinatorialThreeBall"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The counterexample complex counterexampleBall15 satisfies IsCombinatorialThreeBall (line 7184)."
+    - source: "Theorem 1.1(4) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_collapses_all_boundaryFacets"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For every one of the 26 boundary triangles sigma of counterexampleBall15, counterexampleBall15 collapses simplicially to its boundary minus sigma while retaining all proper nonempty faces of sigma (line 7334)."
+    - source: "Proposition 4.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_fox_obstruction"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Incidence profile of the knotted 3-edge cycle {0, 1, 2} and flatness, boundary gauge-triviality, and global non-gauge-cyclicity of the S_3 connection foxConnection on counterexampleBall15 (line 7579)."
+    - source: "Theorem 1.1(5) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_not_hochsterConstructible"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The complex counterexampleBall15 is not Hochster-constructible of dimension 3 (line 7682)."
+    - source: "Theorem 1.1(5) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_not_constructible"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The complex counterexampleBall15 is not constructible of dimension 3 (line 7691)."
+    - source: "Theorem 1.1(5) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_not_shellable"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "The complex counterexampleBall15 is not shellable of dimension 3 (line 7695)."
+    - source: "Theorem 1.3 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.counterexampleBall15_every_single_edge_gauge_cyclic"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For any group G and any two distinct vertices u, v of counterexampleBall15, every flat G-connection outside {u, v} is gauge-cyclic (line 7700)."
+    - source: "Theorem 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.hachimori_lemma2_counterexample"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Combined counterexample refuting Lemma 2 of Hachimori (1999): shellable constructible 3-ball parentBall16 without interior vertices and single type-(ii) gluing to non-constructible locally constructible 3-ball counterexampleBall15 without interior vertices (line 7708)."
+    - source: "Theorem 1.1 (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.mathoverflow_516181_false"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "Negative resolution of MathOverflow Question 516181: not every finite simplicial 3-ball without interior vertices collapsing to its boundary minus a single boundary triangle is constructible (line 7723)."
+    - source: "Theorem 1.4(1) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.exists_nonconstructible_lc_three_ball_of_ge_fifteen"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For every n >= 15, existence of a finite simplicial 3-ball on n vertices and n + 33 tetrahedra without interior vertices that collapses to its boundary minus every boundary triangle yet is neither Hochster-constructible, nor constructible, nor shellable (line 7735)."
+    - source: "Theorem 1.4(2) (paper/mathoverflow_516181.tex)"
+      lean: "Mathoverflow516181.exists_nonconstructible_lc_ball_of_dim_ge_three"
+      module: "Mathoverflow516181"
+      status: "proved"
+      note: "For every d >= 3, existence of a finite simplicial d-ball on d + 12 vertices and 48 facets without interior vertices that collapses to its boundary minus a boundary (d - 1)-simplex yet is neither Hochster-constructible, nor constructible, nor shellable (line 7774)."
